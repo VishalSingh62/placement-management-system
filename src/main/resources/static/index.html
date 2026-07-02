@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise 3D Placement Command Suite</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
+            perspective: 1000px;
+        }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.45);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            transform-style: preserve-3d;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+        }
+        .glass-panel:hover {
+            transform: translateY(-6px) rotateX(2deg);
+            box-shadow: 0 30px 60px rgba(14, 165, 233, 0.15);
+            border-color: rgba(14, 165, 233, 0.4);
+        }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: rgba(14, 165, 233, 0.4); border-radius: 10px; }
+    </style>
+</head>
+<body class="min-h-screen font-sans text-slate-200 antialiased">
+
+<!-- Top Cyber Navigation Bar -->
+<nav class="bg-slate-950/80 backdrop-blur-md text-white shadow-xl sticky top-0 z-50 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+            <div class="flex items-center space-x-3">
+                <div class="relative flex items-center justify-center h-10 w-10 rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-600 shadow-lg">
+                    <i class="fa-solid fa-cube text-white text-xl animate-pulse"></i>
+                </div>
+                <span class="text-xl font-black tracking-wider text-white">NEXUS <span class="bg-gradient-to-r from-sky-400 to-emerald-400 bg-clip-text text-transparent">3D PORTAL</span></span>
+            </div>
+            <div>
+                    <span class="bg-emerald-500/10 text-emerald-400 px-3 py-1.5 rounded-xl text-xs font-semibold border border-emerald-500/30 flex items-center gap-2">
+                        <span class="h-2 w-2 rounded-full bg-emerald-400 animate-ping"></span> Enterprise Node Active
+                    </span>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Workspace Container -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- ================= 🔥 NEW FEATURE: ANALYTICS METRICS RIBBON ================= -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="glass-panel p-4 rounded-xl border-l-4 border-l-sky-500 bg-slate-900/20">
+            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Talent Pool Registry</p>
+            <h3 id="statStudents" class="text-2xl font-black text-white mt-1">0</h3>
+            <span class="text-[10px] text-sky-400 font-medium"><i class="fa-solid fa-user-graduate mr-1"></i>Active Profiles</span>
+        </div>
+        <div class="glass-panel p-4 rounded-xl border-l-4 border-l-indigo-500 bg-slate-900/20">
+            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Corporate Partners</p>
+            <h3 id="statCompanies" class="text-2xl font-black text-white mt-1">0</h3>
+            <span class="text-[10px] text-indigo-400 font-medium"><i class="fa-solid fa-building mr-1"></i>TIER-1 Networks</span>
+        </div>
+        <div class="glass-panel p-4 rounded-xl border-l-4 border-l-emerald-500 bg-slate-900/20">
+            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Active Vacancies</p>
+            <h3 id="statJobs" class="text-2xl font-black text-white mt-1">0</h3>
+            <span class="text-[10px] text-emerald-400 font-medium"><i class="fa-solid fa-briefcase mr-1"></i>Open Pipelines</span>
+        </div>
+        <div class="glass-panel p-4 rounded-xl border-l-4 border-l-amber-500 bg-slate-900/20">
+            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Apex Package Offered</p>
+            <h3 id="statHighestLpa" class="text-2xl font-black text-amber-400 mt-1">0.0 <span class="text-xs text-slate-400">LPA</span></h3>
+            <span class="text-[10px] text-amber-400 font-medium"><i class="fa-solid fa-trophy mr-1"></i>Maximum CTC Index</span>
+        </div>
+    </div>
+
+    <!-- ================= SMART MATCHMAKING PANEL ================= -->
+    <div class="glass-panel rounded-2xl p-6 mb-10 border border-amber-500/20 shadow-[0_0_30px_rgba(245,158,11,0.05)]">
+        <div class="flex items-center gap-3 mb-4 text-amber-400 font-extrabold text-sm uppercase tracking-wider">
+            <i class="fa-solid fa-brain-circuit text-lg"></i> Smart Eligibility Matchmaker
+        </div>
+        <div class="flex flex-col md:flex-row gap-4 items-end text-xs">
+            <div class="flex-1">
+                <label class="block font-semibold text-slate-400 mb-1.5 uppercase">Select Student for Placement Audit</label>
+                <select id="matchStudentSelect" class="w-full p-2.5 bg-slate-900/80 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-amber-500">
+                    <option value="">Loading registry cluster...</option>
+                </select>
+            </div>
+            <button onclick="runMatchmaker()" class="bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-black px-6 py-3 rounded-xl tracking-wider uppercase hover:opacity-90 transition-all shadow-lg shadow-amber-500/20">
+                <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i> Audit Eligibility
+            </button>
+        </div>
+        <div id="auditResults" class="hidden mt-6 pt-4 border-t border-slate-800">
+            <h4 class="text-xs font-bold text-slate-400 uppercase mb-3"><i class="fa-solid fa-square-poll-vertical text-amber-500 mr-1"></i> Qualified Job Tracks Found:</h4>
+            <div id="auditCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+    </div>
+
+    <!-- ================= INPUT FORMS ROW ================= -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+        <!-- Student Form -->
+        <div class="glass-panel rounded-2xl p-6">
+            <div class="flex items-center gap-3 mb-5 text-sky-400 font-extrabold text-sm uppercase tracking-wider border-b border-slate-700/50 pb-3">
+                <i class="fa-solid fa-user-astronaut text-lg"></i> Ingest Student Data
+            </div>
+            <form id="studentForm" onsubmit="submitForm(event, 'student')" class="space-y-4 text-xs">
+                <div>
+                    <label class="block font-semibold text-slate-400 mb-1.5 uppercase">Candidate Name</label>
+                    <input type="text" id="s_name" required placeholder="e.g. Erham Kausar" class="w-full p-2.5 bg-slate-900/60 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-sky-500">
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-400 mb-1.5 uppercase">Secure Email Routing</label>
+                    <input type="email" id="s_email" required placeholder="name@gmail.com" class="w-full p-2.5 bg-slate-900/60 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-sky-500">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-semibold text-slate-400 mb-1.5 uppercase">Branch Department</label>
+                        <select id="s_branch" class="w-full p-2.5 bg-slate-900/80 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-sky-500">
+                            <option value="CSE">CSE</option>
+                            <option value="ECE">ECE</option>
+                            <option value="MECH">MECH</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-400 mb-1.5 uppercase">Academic CGPA</label>
+                        <input type="number" step="0.1" id="s_cgpa" required placeholder="e.g. 8.5" class="w-full p-2.5 bg-slate-900/60 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-sky-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-400 mb-1.5 uppercase">Tech Stack Matrices</label>
+                    <input type="text" id="s_skills" required placeholder="e.g. Java, Spring Boot" class="w-full p-2.5 bg-slate-900/60 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-sky-500">
+                </div>
+                <button type="submit" class="w-full bg-sky-500 hover:bg-sky-600 text-slate-950 font-black p-3 rounded-xl tracking-wider uppercase mt-2">Commit to Cluster</button>
+            </form>
+        </div>
+
+        <!-- Company Form -->
+        <div class="glass-panel rounded-2xl p-6">
+            <div class="flex items-center gap-3 mb-5 text-indigo-400 font-extrabold text-sm uppercase tracking-wider border-b border-slate-700/50 pb-3">
+                <i class="fa-solid fa-network-wired text-lg"></i> Onboard Corporate Hub
+            </div>
+            <form id="companyForm" onsubmit="submitForm(event, 'company')" class="space-y-4 text-xs">
+                <div>
+                    <label class="block font-semibold text-slate-400 mb-1.5 uppercase">Enterprise Entity</label>
+                    <input type="text" id="c_name" required placeholder="e.g. Microsoft" class="w-full p-2.5 bg-slate-900/60 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-500">
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-400 mb-1.5 uppercase">Industry Vertical</label>
+                    <input type="text" id="c_industry" required placeholder="e.g. Cloud Services" class="w-full p-2.5 bg-slate-900/60 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-500">
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-400 mb-1.5 uppercase">Headquarters Node</label>
+                    <input type="text" id="c_location" required placeholder="e.g. Bangalore" class="w-full p-2.5 bg-slate-900/60 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-500">
+                </div>
+                <button type="submit" class="w-full bg-indigo-500 hover:bg-indigo-600 text-white font-black p-3 rounded-xl tracking-wider uppercase mt-14">Initialize Onboarding</button>
+            </form>
+        </div>
+
+        <!-- Job Form -->
+        <div class="glass-panel rounded-2xl p-6">
+            <div class="flex items-center gap-3 mb-5 text-emerald-400 font-extrabold text-sm uppercase tracking-wider border-b border-slate-700/50 pb-3">
+                <i class="fa-solid fa-rocket text-lg"></i> Deploy Job Openings
+            </div>
+            <form id="jobForm" onsubmit="submitForm(event, 'job')" class="space-y-4 text-xs">
+                <div>
+                    <label class="block font-semibold text-slate-400 mb-1.5 uppercase">Role Assignment Title</label>
+                    <input type="text" id="j_title" required placeholder="e.g. Fullstack Developer" class="w-full p-2.5 bg-slate-900/60 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-emerald-500">
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-400 mb-1.5 uppercase">Target Parent Company</label>
+                    <input type="text" id="j_company" required placeholder="e.g. Google" class="w-full p-2.5 bg-slate-900/60 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-emerald-500">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-semibold text-slate-400 mb-1.5 uppercase">Compensation (LPA)</label>
+                        <input type="number" step="0.1" id="j_package" required placeholder="e.g. 12.5" class="w-full p-2.5 bg-slate-900/60 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-400 mb-1.5 uppercase">Target Discipline</label>
+                        <input type="text" id="j_branch" required placeholder="e.g. CSE" class="w-full p-2.5 bg-slate-900/60 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-emerald-500">
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black p-3 rounded-xl tracking-wider uppercase mt-6">Broadcast Opportunity</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= LIVE DATA DEEP CARDS VIEWS ================= -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="glass-panel rounded-2xl overflow-hidden flex flex-col h-[500px]">
+            <div class="p-4 border-b border-slate-700/50 flex items-center justify-between bg-slate-950/40">
+                <span class="font-bold text-slate-200 tracking-wider uppercase text-xs flex items-center gap-2"><i class="fa-solid fa-users text-sky-400"></i> Active Talents Vector</span>
+                <button onclick="fetchStudents()" class="text-xs bg-sky-500/10 hover:bg-sky-500/20 text-sky-400 px-2.5 py-1.5 rounded-lg border border-sky-500/20 transition-all"><i class="fa-solid fa-arrows-rotate"></i></button>
+            </div>
+            <div class="p-5 overflow-y-auto flex-1 space-y-4" id="studentContainer"></div>
+        </div>
+
+        <div class="glass-panel rounded-2xl overflow-hidden flex flex-col h-[500px]">
+            <div class="p-4 border-b border-slate-700/50 flex items-center justify-between bg-slate-950/40">
+                <span class="font-bold text-slate-200 tracking-wider uppercase text-xs flex items-center gap-2"><i class="fa-solid fa-building text-indigo-400"></i> Corporate Matrix Nodes</span>
+                <button onclick="fetchCompanies()" class="text-xs bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-400 px-2.5 py-1.5 rounded-lg border border-indigo-500/20 transition-all"><i class="fa-solid fa-arrows-rotate"></i></button>
+            </div>
+            <div class="p-5 overflow-y-auto flex-1 space-y-4" id="companyContainer"></div>
+        </div>
+
+        <div class="glass-panel rounded-2xl overflow-hidden flex flex-col h-[500px]">
+            <div class="p-4 border-b border-slate-700/50 flex items-center justify-between bg-slate-950/40">
+                <span class="font-bold text-slate-200 tracking-wider uppercase text-xs flex items-center gap-2"><i class="fa-solid fa-briefcase text-emerald-400"></i> Live Channels Pipeline</span>
+                <button onclick="fetchJobs()" class="text-xs bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 px-2.5 py-1.5 rounded-lg border border-emerald-500/20 transition-all"><i class="fa-solid fa-arrows-rotate"></i></button>
+            </div>
+            <div class="p-5 overflow-y-auto flex-1 space-y-4" id="jobContainer"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Neon System Toast -->
+<div id="toast" class="hidden fixed bottom-6 right-6 bg-slate-950 text-white px-5 py-4 rounded-xl border border-sky-500/30 flex items-center gap-3 z-50">
+    <div class="h-2 w-2 rounded-full bg-sky-400 animate-ping"></div>
+    <div class="text-xs"><span class="font-mono text-sky-300" id="toastMsg"></span></div>
+</div>
+
+<script>
+    let globalStudentsList = [];
+
+    async function submitForm(event, moduleType) {
+        event.preventDefault();
+        let url = '';
+        if (moduleType === 'student') {
+            url = `/students/add?name=${encodeURIComponent(document.getElementById('s_name').value)}&email=${encodeURIComponent(document.getElementById('s_email').value)}&branch=${document.getElementById('s_branch').value}&cgpa=${document.getElementById('s_cgpa').value}&skills=${encodeURIComponent(document.getElementById('s_skills').value)}`;
+            document.getElementById('studentForm').reset();
+        } else if (moduleType === 'company') {
+            url = `/companies/add?name=${encodeURIComponent(document.getElementById('c_name').value)}&industry=${encodeURIComponent(document.getElementById('c_industry').value)}&location=${encodeURIComponent(document.getElementById('c_location').value)}`;
+            document.getElementById('companyForm').reset();
+        } else if (moduleType === 'job') {
+            url = `/jobs/add?title=${encodeURIComponent(document.getElementById('j_title').value)}&company=${encodeURIComponent(document.getElementById('j_company').value)}&lpaPackage=${document.getElementById('j_package').value}&branch=${encodeURIComponent(document.getElementById('j_branch').value)}`;
+            document.getElementById('jobForm').reset();
+        }
+
+        try {
+            const res = await fetch(url);
+            showToast(await res.text());
+            refreshAll();
+        } catch (err) { showToast("System Link Layer Failure"); }
+    }
+
+    async function fetchStudents() {
+        const container = document.getElementById('studentContainer');
+        const selectDropdown = document.getElementById('matchStudentSelect');
+        try {
+            const res = await fetch('/students/all');
+            globalStudentsList = await res.json();
+
+            // Update Analytics Counters Live
+            document.getElementById('statStudents').textContent = globalStudentsList.length;
+
+            if(globalStudentsList.length === 0){
+                selectDropdown.innerHTML = `<option value="">No Students Mapped Yet</option>`;
+            } else {
+                selectDropdown.innerHTML = `<option value="">-- Choose Candidate --</option>` +
+                    globalStudentsList.map(s => `<option value="${s.id}">${s.fullName} (Branch: ${s.branch} | CGPA: ${s.cgpa})</option>`).join('');
+            }
+
+            container.innerHTML = globalStudentsList.map(s => `
+                <div class="bg-slate-900/40 border border-slate-800 rounded-xl p-4 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-sky-500"></div>
+                    <div class="flex justify-between font-black text-slate-100 text-sm">
+                        <span>${s.fullName}</span> <span class="text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded border border-sky-500/20 text-xs">${s.branch}</span>
+                    </div>
+                    <p class="text-slate-400 font-mono mt-1 text-[11px]">${s.email}</p>
+                    <div class="flex gap-4 my-2 text-[11px] text-slate-300 bg-slate-950/30 p-2 rounded-lg">
+                        <span>CGPA: <strong>${s.cgpa}</strong></span> <span>Year: <strong>${s.passingYear}</strong></span>
+                    </div>
+                </div>
+            `).join('');
+        } catch(e){}
+    }
+
+    async function fetchCompanies() {
+        const container = document.getElementById('companyContainer');
+        try {
+            const res = await fetch('/companies/all');
+            const list = await res.json();
+
+            // Update Analytics Counters Live
+            document.getElementById('statCompanies').textContent = list.length;
+
+            container.innerHTML = list.map(c => `
+                <div class="bg-slate-900/40 border border-slate-800 rounded-xl p-4 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-indigo-500"></div>
+                    <div class="flex justify-between font-black text-slate-100 text-sm">
+                        <span>${c.companyName}</span> <span class="text-indigo-400 bg-indigo-500/10 px-2 rounded border border-indigo-500/20 text-[10px] uppercase font-bold">${c.industry}</span>
+                    </div>
+                    <p class="text-slate-400 mt-2 text-[11px]"><i class="fa-solid fa-location-dot text-slate-500 mr-1"></i>${c.location}</p>
+                </div>
+            `).join('');
+        } catch(e){}
+    }
+
+    async function fetchJobs() {
+        const container = document.getElementById('jobContainer');
+        try {
+            const res = await fetch('/jobs/all');
+            const list = await res.json();
+
+            // Update Analytics Counters Live & Find Highest Package via Math Aggregates
+            document.getElementById('statJobs').textContent = list.length;
+            if(list.length > 0) {
+                const highestLpa = Math.max(...list.map(j => j.lpaPackage));
+                document.getElementById('statHighestLpa').innerHTML = `${highestLpa.toFixed(1)} <span class="text-xs text-slate-400">LPA</span>`;
+            } else {
+                document.getElementById('statHighestLpa').innerHTML = `0.0 <span class="text-xs text-slate-400">LPA</span>`;
+            }
+
+            container.innerHTML = list.map(j => `
+                <div class="bg-slate-900/40 border border-slate-800 rounded-xl p-4 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-emerald-500"></div>
+                    <div class="flex justify-between font-black text-slate-100 text-sm">
+                        <div>
+                            <p class="text-white text-sm font-extrabold">${j.jobTitle}</p>
+                            <p class="text-slate-400 font-normal text-xs mt-0.5">${j.companyName}</p>
+                        </div>
+                        <span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 px-2 py-1 rounded-xl text-xs font-black">${j.lpaPackage} LPA</span>
+                    </div>
+                    <div class="mt-3 pt-2 border-t border-slate-800/60 text-[11px] text-slate-400">
+                        <span class="bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded border border-amber-500/20 font-bold">${j.eligibleBranch} Branch Only</span>
+                    </div>
+                </div>
+            `).join('');
+        } catch(e){}
+    }
+
+    async function runMatchmaker() {
+        const selectedId = document.getElementById('matchStudentSelect').value;
+        const auditResults = document.getElementById('auditResults');
+        const auditGrid = document.getElementById('auditCardsGrid');
+
+        if(!selectedId) {
+            alert("Please select a student from the system cluster first!");
+            return;
+        }
+
+        const student = globalStudentsList.find(s => s.id == selectedId);
+        const res = await fetch('/jobs/all');
+        const jobsList = await res.json();
+
+        const qualifiedJobs = jobsList.filter(job => {
+            return job.eligibleBranch.toLowerCase() === 'all' ||
+                   job.eligibleBranch.toLowerCase() === student.branch.toLowerCase();
+        });
+
+        auditResults.classList.remove('hidden');
+        if(qualifiedJobs.length === 0) {
+            auditGrid.innerHTML = `<div class="col-span-full text-center py-4 text-slate-500 text-xs italic">No eligible tracking tracks active for ${student.fullName}.</div>`;
+            return;
+        }
+
+        auditGrid.innerHTML = qualifiedJobs.map(j => `
+            <div class="bg-amber-500/5 border border-amber-500/30 rounded-xl p-4 shadow-[0_0_15px_rgba(245,158,11,0.1)] relative">
+                <span class="absolute top-2 right-2 bg-emerald-500 text-slate-950 font-black text-[9px] px-1.5 py-0.5 rounded-md">MATCHED</span>
+                <h5 class="font-extrabold text-slate-100 text-xs">${j.jobTitle}</h5>
+                <p class="text-[11px] text-slate-400">${j.companyName}</p>
+                <div class="mt-2 text-amber-400 font-bold text-xs">${j.lpaPackage} LPA Package</div>
+            </div>
+        `).join('');
+    }
+
+    function showToast(m) {
+        const t = document.getElementById('toast'); document.getElementById('toastMsg').textContent = m;
+        t.classList.remove('hidden'); setTimeout(() => t.classList.add('hidden'), 3000);
+    }
+
+    function refreshAll() { fetchStudents(); fetchCompanies(); fetchJobs(); }
+    window.onload = refreshAll;
+</script>
+</body>
+</html>
